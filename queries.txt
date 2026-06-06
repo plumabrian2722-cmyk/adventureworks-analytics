@@ -1,0 +1,27 @@
+sales report
+SELECT 
+    c.FirstName,
+    c.LastName,
+    p.EnglishProductName,
+    s.SalesAmount,
+    d.FullDateAlternateKey AS OrderDate
+FROM FactInternetSales s
+JOIN DimCustomer c ON s.CustomerKey = c.CustomerKey
+JOIN DimProduct p ON s.ProductKey = p.ProductKey
+JOIN DimDate d ON s.OrderDateKey = d.DateKey
+
+products list
+SELECT 
+    EnglishProductName,
+    Color,
+    StandardCost,
+    ListPrice
+FROM DimProduct
+
+customers list
+SELECT 
+    FirstName,
+    LastName,
+    Gender,
+    EmailAddress
+FROM DimCustomer
